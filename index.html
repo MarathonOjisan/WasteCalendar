@@ -60,7 +60,8 @@ button:disabled{opacity:.35;cursor:default}
 .c.p{background:var(--pb);color:var(--pf)}
 .c i{display:block;font-style:normal;font-size:9px;line-height:1.2;margin-top:2px}
 .c.t{outline:2px solid var(--ac);outline-offset:-1px}
-.note{font-size:12px;color:var(--mut);margin-top:12px}
+.note{font-size:12px;color:var(--mut);margin-top:12px;word-break:break-all}
+.note a{color:var(--ac);text-decoration:underline}
 .leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:11px}
 .leg span{padding:2px 9px;border-radius:99px}
 .pr-sec{margin-top:24px;padding-top:16px;border-top:1px solid var(--bd)}
@@ -71,7 +72,7 @@ button:disabled{opacity:.35;cursor:default}
 <section id="top">
 <h1>ごみ収集日(春日部市)</h1><div class="sub">お住まいの収集区を選んでください(令和8年度)</div>
 <div id="last"></div><div id="list"></div>
-<div class="note">出典:春日部市「ゴミニケーション・健康情報カレンダー」令和8年度版。収集区が分からない場合は、市のごみ収集日検索で確認してください。</div>
+<div class="note">出典:春日部市「ゴミニケーション・健康情報カレンダー」令和8年度版（<a href="https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html" target="_blank" rel="noopener">https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html</a>）。収集区が分からない場合は、市のごみ収集日検索で確認してください。</div>
 </section>
 <section id="view" hidden>
 <a id="back" href="#">‹ 収集区を選びなおす</a>
@@ -82,7 +83,7 @@ button:disabled{opacity:.35;cursor:default}
 <div class="hd"><button id="pv">‹</button><h2 id="mt"></h2><button id="nt">›</button></div>
 <div class="g" id="g"></div>
 <div class="leg"><span class="k">可燃</span><span class="f">不燃</span><span class="b">びん・かん・PET・有害危険</span><span class="p">紙・布</span></div>
-<div class="note">大雨・積雪、祝日、年末年始などで変更になる場合があります。1月は変則日程の場合があるため、最終確認は市の案内で行ってください。</div>
+<div class="note">大雨・積雪、祝日、年末年始などで変更になる場合があります。1月は変則日程の場合があるため、最終確認は市の案内で行ってください。<br>出典:春日部市「ゴミニケーション・健康情報カレンダー」令和8年度版（<a href="https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html" target="_blank" rel="noopener">https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html</a>）</div>
 </section>
 
 <!-- アフィリエイト枠（href とテキストをご自身のリンクに差し替えてください） -->
