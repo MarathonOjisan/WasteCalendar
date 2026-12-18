@@ -44,8 +44,6 @@ a{color:inherit}
 .p{background:var(--pb);color:var(--pf)}
 .n{background:#fdfcfb;color:var(--mut);border:1px dashed var(--bd);font-weight:500}
 h2{font-size:14px;font-weight:700;letter-spacing:.02em;margin:22px 0 8px}
-.nx{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;margin-bottom:6px;font-size:13.5px}
-.nx b{white-space:nowrap}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px}
 .hd h2{margin:0}
 button{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:9px;padding:6px 13px;cursor:pointer}
@@ -79,14 +77,12 @@ button:disabled{opacity:.35;cursor:default}
 <h1 id="vt"></h1><div class="sub" id="va"></div>
 <div class="row"><div class="card"><div class="lab" id="l0"></div><div class="big" id="b0"></div></div>
 <div class="card"><div class="lab" id="l1"></div><div class="big" id="b1"></div></div></div>
-<h2>次の収集</h2><div id="nx"></div>
 <div class="hd"><button id="pv">‹</button><h2 id="mt"></h2><button id="nt">›</button></div>
 <div class="g" id="g"></div>
 <div class="leg"><span class="k">可燃</span><span class="f">不燃</span><span class="b">びん・かん・PET・有害危険</span><span class="p">紙・布</span></div>
 <div class="note">大雨・積雪、祝日、年末年始などで変更になる場合があります。1月は変則日程の場合があるため、最終確認は市の案内で行ってください。<br>出典:春日部市「ゴミニケーション・健康情報カレンダー」令和8年度版（<a href="https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html" target="_blank" rel="noopener">https://www.city.kasukabe.lg.jp/benrinavi/shushubi/10804.html</a>）</div>
 </section>
 
-<!-- アフィリエイト枠（href とテキストをご自身のリンクに差し替えてください） -->
 <aside class="pr-sec" aria-label="暮らしのおすすめ(PR)">
   <div class="pr-hd"><h2>暮らしのごみ出し便利アイテム</h2><span class="pr-tag">PR・広告</span></div>
   <a class="dist" href="https://www.amazon.co.jp/dp/B008HZTPQA/ref=cm_sw_r_as_gl_api_gl_i_HQY86E1SJJBASVT7ZT0D?linkCode=ml1&tag=allaboutmei-22&linkId=d3d86bc3f036496ece0230c737c0d933" target="_blank" rel="nofollow sponsored noopener">
@@ -121,7 +117,7 @@ const U=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)};
 const iso=ms=>new Date(ms).toISOString().slice(0,10);
 const lab=s=>{const d=new Date(U(s));return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日('+WD[d.getUTCDay()]+')'};
 const $=id=>document.getElementById(id);
-let M,keys,yms,cur;
+let M,yms,cur;
 (function(){let h='';for(let n=1;n<=12;n++){const d=DATA[n];
 h+=d?'<a class="dist" href="#'+n+'"><b>第'+n+'収集区</b><span>'+d.a+'</span></a>':'<div class="dist off"><b>第'+n+'収集区</b><span>準備中</span></div>';}
 $('list').innerHTML=h;})();
@@ -134,20 +130,11 @@ function card(i,s,name){
 function show(n){
   const D=DATA[n];M={};yms=Object.keys(D.m).sort();
   for(const ym of yms)T.forEach((t,i)=>D.m[ym][i].forEach(d=>M[ym+'-'+pad(d)]=t));
-  keys=Object.keys(M).sort();
   try{localStorage.setItem('gomiDist',n)}catch(e){}
   $('top').hidden=true;$('view').hidden=false;
   $('vt').textContent='第'+n+'収集区';$('va').textContent=D.a;
   document.title='ごみ収集日 第'+n+'収集区';
   card(0,tod,'今日');card(1,iso(U(tod)+864e5),'明日');
-  const nx=$('nx');nx.innerHTML='';
-  for(const t of T){
-    const s=keys.find(k=>M[k]===t&&k>=tod),e=document.createElement('div');e.className='nx '+t;
-    if(s){const d=Math.round((U(s)-U(tod))/864e5);
-      e.innerHTML='<span>'+N[t]+'</span><b>'+lab(s)+' ・ '+(d===0?'今日':d===1?'明日':'あと'+d+'日')+'</b>';}
-    else e.innerHTML='<span>'+N[t]+'</span><b>—</b>';
-    nx.appendChild(e);
-  }
   cur=yms.includes(tod.slice(0,7))?tod.slice(0,7):yms[0];draw();
 }
 function draw(){
